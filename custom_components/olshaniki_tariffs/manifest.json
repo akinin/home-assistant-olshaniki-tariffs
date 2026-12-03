@@ -1,6 +1,7 @@
 {
   "domain": "olshaniki_tariffs",
   "name": "Тарифы Ольшаники",
+  "categories": ["energy.energy_prices"],
   "codeowners": ["@akinin"],
   "config_flow": true,
   "documentation": "https://github.com/akinin/home-assistant-olshaniki-tariffs#readme",
@@ -8,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/akinin/home-assistant-olshaniki-tariffs/issues",
   "requirements": ["openpyxl==3.1.5"],
-  "version": "0.1.1"
+  "version": "0.1.2"
 }
