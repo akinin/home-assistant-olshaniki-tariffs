@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {"user": {"title": "Olshaniki utility tariffs", "data": {
+      "gas_helper": "Gas price helper", "day_helper": "Electricity day price helper", "night_helper": "Electricity night price helper",
+      "first_limit": "First consumption limit (kWh/month)", "second_limit": "Second consumption limit (kWh/month)"
+    }}},
+    "error": {"invalid_limits": "The second limit must be greater than the first.", "duplicate_helpers": "Select three different price helpers."},
+    "abort": {"already_configured": "Olshaniki utility tariffs are already configured."}
+  },
+  "options": {
+    "step": {"init": {"title": "Olshaniki utility tariffs", "data": {
+      "gas_helper": "Gas price helper", "day_helper": "Electricity day price helper", "night_helper": "Electricity night price helper",
+      "first_limit": "First consumption limit (kWh/month)", "second_limit": "Second consumption limit (kWh/month)"
+    }}},
+    "error": {"invalid_limits": "The second limit must be greater than the first.", "duplicate_helpers": "Select three different price helpers."}
+  },
+  "issues": {"missing_tariff": {
+    "title": "An up-to-date utility tariff is missing",
+    "description": "The current registry archive has no validated tariff for {resource}. The last verified price is retained. Check the tariff status entity and the regional authority's publication."
+  }}
+}

@@ -1,0 +1,23 @@
+{% set schedule = 'sensor.olshaniki_electricity_schedule' %}
+{% set rates = state_attr(schedule, 'rates') %}
+{% set first_limit = state_attr(schedule, 'first_limit_kwh') | float(1500) %}
+{% set second_limit = state_attr(schedule, 'second_limit_kwh') | float(4500) %}
+{% set zone = states('select.electricity_daily') %}
+{% set monthly_day = states('sensor.electricity_monthly_tariff_day') %}
+{% set monthly_night = states('sensor.electricity_monthly_tariff_night') %}
+{% if zone in ['tariff_day', 'tariff_night'] and is_number(monthly_day) and is_number(monthly_night) %}
+  {% set monthly_kwh = ((monthly_day | float) + (monthly_night | float)) | round(5) %}
+  {% set part = 'night' if zone == 'tariff_night' else 'day' %}
+  {% set band = 3 if monthly_kwh >= second_limit else 2 if monthly_kwh >= first_limit else 1 %}
+  {% if rates is mapping and is_number(rates.get(part ~ '_' ~ band)) %}
+    {{ rates[part ~ '_' ~ band] }}
+  {% elif band == 3 %}
+    {{ 12.05 if part == 'night' else 18.51 }}
+  {% elif band == 2 %}
+    {{ 8.02 if part == 'night' else 12.31 }}
+  {% else %}
+    {{ states('input_number.nochnoi_tarif_za_elektrichestvo' if part == 'night' else 'input_number.dnevnoi_tarif_za_elektrichestvo') | float(none) }}
+  {% endif %}
+{% else %}
+  {{ none }}
+{% endif %}

@@ -1,0 +1,11 @@
+{
+  "domain": "olshaniki_tariffs",
+  "name": "Тарифы Ольшаники",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://cdn.dom.gosuslugi.ru/webhelp/topics/public_part/repairs_tariffs-och.html",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": ["openpyxl==3.1.5"],
+  "version": "0.1.0"
+}
